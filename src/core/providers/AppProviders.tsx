@@ -2,13 +2,14 @@ import { ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 
+import { AuthProvider, useAuth } from '@/core/auth';
 import { OnboardingProvider, useOnboarding } from '@/core/onboarding';
 import { AppearanceProvider } from '@/core/settings';
 import { useNavigationTheme } from '@/theme';
 
 /**
  * Wraps the whole app with every core provider (theme, settings, onboarding,
- * and in later stages auth, purchases, analytics). Used once, in
+ * auth, and in later stages purchases and analytics). Used once, in
  * src/app/_layout.tsx.
  */
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -17,8 +18,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <AppearanceProvider>
       <ThemeProvider value={navigationTheme}>
         <OnboardingProvider>
-          {children}
-          <StatusBar style="auto" />
+          <AuthProvider>
+            {children}
+            <StatusBar style="auto" />
+          </AuthProvider>
         </OnboardingProvider>
       </ThemeProvider>
     </AppearanceProvider>
@@ -28,5 +31,6 @@ export function AppProviders({ children }: { children: ReactNode }) {
 /** True once everything needed for the first screen has loaded. Hide the splash screen after this. */
 export function useAppReady(): boolean {
   const onboarding = useOnboarding();
-  return onboarding.ready;
+  const auth = useAuth();
+  return onboarding.ready && auth.ready;
 }

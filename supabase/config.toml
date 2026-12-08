@@ -1,0 +1,7 @@
+# Minimal Supabase CLI config for this template.
+# Set project_id to your Supabase project ref (Dashboard → Project Settings → General).
+project_id = "your-project-ref"
+
+[functions.delete-account]
+# The gateway checks the caller sent a valid user access token before the function runs.
+verify_jwt = true

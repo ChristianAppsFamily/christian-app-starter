@@ -32,7 +32,10 @@ export function Screen({
   return (
     <SafeAreaView edges={edges} style={[styles.flex, { backgroundColor: colors.background }]}>
       {scroll ? (
-        <ScrollView contentContainerStyle={contentStyle} {...rest}>
+        <ScrollView
+          contentContainerStyle={contentStyle}
+          keyboardShouldPersistTaps="handled"
+          {...rest}>
           {children}
         </ScrollView>
       ) : (
